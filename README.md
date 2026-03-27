@@ -60,3 +60,34 @@ mvn test
 mvn verify
 mvn spring-boot:run
 ```
+
+## Test Strategy
+
+The repository contains:
+
+- unit tests for `HabitService`
+- unit tests for `UserService`
+- controller tests with `@WebMvcTest`
+- integration tests with `@SpringBootTest` and H2
+
+Test doubles are used where they add value:
+
+- `Clock` is mocked to keep date rules deterministic
+- repositories are mocked in unit tests
+- `HabitService` is mocked in controller tests
+
+Coverage is measured with JaCoCo and verified in CI.
+
+## CI
+
+GitHub Actions runs:
+
+- build
+- unit tests
+- integration tests
+- JaCoCo report generation
+- artifact upload for the coverage report
+
+## TDD Note
+
+This repository is organized to demonstrate incremental delivery and test-first intent. The important part for defense is to explain how tests map to the business rules and how the implementation evolved step by step.
