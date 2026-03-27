@@ -22,3 +22,41 @@ Main relationships:
 3. Habit creation requires a valid frequency.
 4. Archived habits cannot accept new entries.
 5. Streak is calculated from consecutive completion dates.
+
+## API
+
+Main endpoints:
+
+- `POST /api/users`
+- `GET /api/users`
+- `GET /api/users/{userId}`
+- `POST /api/users/{userId}/habits`
+- `GET /api/users/{userId}/habits`
+- `POST /api/users/{userId}/habits/{habitId}/entries`
+- `GET /api/users/{userId}/habits/{habitId}/streak`
+- `PATCH /api/users/{userId}/habits/{habitId}/archive`
+
+## Architecture
+
+The project uses a layered structure:
+
+- `controller` for REST endpoints and input validation
+- `service` for business logic
+- `repository` for Spring Data JPA persistence
+- `domain` for entities and enums
+- `exception` for centralized API error handling
+
+## Running Locally
+
+Requirements:
+
+- Java 17+
+- Maven 3.9+
+
+Commands:
+
+```bash
+mvn test
+mvn verify
+mvn spring-boot:run
+```
