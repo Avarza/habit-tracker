@@ -88,6 +88,22 @@ GitHub Actions runs:
 - JaCoCo report generation
 - artifact upload for the coverage report
 
+## Example Requests
+
+```bash
+curl -X POST http://localhost:8080/api/users \
+  -H "Content-Type: application/json" \
+  -d '{"username":"jan.novak","email":"jan@example.com"}'
+
+curl -X POST http://localhost:8080/api/users/1/habits \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Meditation","frequency":"DAILY"}'
+
+curl -X POST http://localhost:8080/api/users/1/habits/1/entries \
+  -H "Content-Type: application/json" \
+  -d '{"date":"2024-06-15"}'
+```
+
 ## TDD Note
 
 This repository is organized to demonstrate incremental delivery and test-first intent. The important part for defense is to explain how tests map to the business rules and how the implementation evolved step by step.
