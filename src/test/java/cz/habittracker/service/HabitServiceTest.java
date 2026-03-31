@@ -183,6 +183,15 @@ class HabitServiceTest {
 
             assertThat(result.getStatus()).isEqualTo(HabitStatus.ARCHIVED);
         }
+
+        @Test
+        void archiveHabit_alreadyArchivedThrowsException() {
+            when(habitRepository.findById(11L)).thenReturn(Optional.of(archivedHabit));
+
+            assertThatThrownBy(() -> habitService.archiveHabit(11L))
+                    .isInstanceOf(BusinessRuleException.class)
+                    .hasMessageContaining("already archived");
+        }
     }
 
     @Nested
