@@ -55,13 +55,8 @@ public class HabitService {
         Habit habit = getHabit(habitId);
         LocalDate today = LocalDate.now(clock);
 
-        if (entryDate.isAfter(today)) {
-            throw new BusinessRuleException("Cannot record habit completion for a future date.");
-        }
-
-        if (!habit.isActive()) {
-            throw new BusinessRuleException("Archived habit cannot be completed.");
-        }
+        validateEntryDate(entryDate, today);
+        ensureHabitAcceptsEntries(habit);
 
         if (entryRepository.existsByHabitIdAndEntryDate(habitId, entryDate)) {
             throw new BusinessRuleException("Entry for this habit and date already exists.");
@@ -72,9 +67,7 @@ public class HabitService {
 
     public Habit archiveHabit(Long habitId) {
         Habit habit = getHabit(habitId);
-        if (habit.getStatus() == HabitStatus.ARCHIVED) {
-            throw new BusinessRuleException("Habit is already archived.");
-        }
+        ensureHabitCanBeArchived(habit);
         habit.setStatus(HabitStatus.ARCHIVED);
         return habitRepository.save(habit);
     }
@@ -119,5 +112,23 @@ public class HabitService {
     @Transactional(readOnly = true)
     public List<Habit> getHabitsForUser(Long userId) {
         return habitRepository.findAllByUserId(userId);
+    }
+
+    private void validateEntryDate(LocalDate entryDate, LocalDate today) {
+        if (entryDate.isAfter(today)) {
+            throw new BusinessRuleException("Cannot record habit completion for a future date.");
+        }
+    }
+
+    private void ensureHabitAcceptsEntries(Habit habit) {
+        if (!habit.isActive()) {
+            throw new BusinessRuleException("Archived habit cannot be completed.");
+        }
+    }
+
+    private void ensureHabitCanBeArchived(Habit habit) {
+        if (habit.getStatus() == HabitStatus.ARCHIVED) {
+            throw new BusinessRuleException("Habit is already archived.");
+        }
     }
 }
