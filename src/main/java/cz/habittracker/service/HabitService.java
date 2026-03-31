@@ -72,6 +72,9 @@ public class HabitService {
 
     public Habit archiveHabit(Long habitId) {
         Habit habit = getHabit(habitId);
+        if (habit.getStatus() == HabitStatus.ARCHIVED) {
+            throw new BusinessRuleException("Habit is already archived.");
+        }
         habit.setStatus(HabitStatus.ARCHIVED);
         return habitRepository.save(habit);
     }
